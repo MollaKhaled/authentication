@@ -1,0 +1,16 @@
+import { createFileRoute } from '@tanstack/react-router'
+import FormResetPassword from './-components/form-reset-password'
+
+
+export const Route = createFileRoute('/_app/reset-password/')({
+  component: RouteComponent,
+  validateSearch: (search) => ({
+    token:search.token as string,
+    email:search.email as string,
+  }),
+})
+
+function RouteComponent() {
+  const {email= "", token= ""} = Route.useSearch()
+  return <FormResetPassword email={email} token = {token} />
+}
